@@ -1,0 +1,34 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.formulario {
+    margin-top: 5rem;
+    width: 100%;
+}
+
+.campo {
+    display: flex;
+    align-items: center; // Centra verticalmente label e input
+    margin-bottom: 2rem;
+
+    label {
+        width: 120px; // Ancho fijo para alinear todos los labels
+        margin-right: 1rem;
+    }
+
+    input {
+        flex: 1; // Toma el espacio restante
+        border: none;
+        padding: calc(v.$separacion / 4);
+        border-radius: 10px;
+        box-sizing: border-box;
+
+        &:disabled {
+            background-color: lighten(v.$negro, 30%);
+            color: v.$blanco;
+            cursor: not-allowed;
+
+        }
+    }
+}
+
